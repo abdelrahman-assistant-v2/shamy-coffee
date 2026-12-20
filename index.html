@@ -165,6 +165,28 @@
   .roast-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,32px)}
   @media(max-width:880px){.roast-grid{grid-template-columns:1fr}.roast-art{aspect-ratio:16/11;order:-1}}
 
+  /* ---------- reels ---------- */
+  .reels{background:var(--paper)}
+  .reels .sec-head{margin-bottom:clamp(22px,2.6vw,34px);align-items:center}
+  .rail{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .rail::-webkit-scrollbar{height:5px}
+  .rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:100px}
+  .reel{position:relative;flex:0 0 clamp(206px,23vw,262px);scroll-snap-align:start;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;background:var(--ink);border:1px solid var(--line-soft);box-shadow:var(--shadow);isolation:isolate}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block;background:var(--ink);cursor:pointer}
+  .reel .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.06) 0%,rgba(20,12,6,0) 36%,rgba(20,12,6,.82) 100%);pointer-events:none;transition:opacity .35s ease}
+  .reel .play{position:absolute;inset:0;border:0;margin:0;padding:clamp(14px,1.5vw,18px);background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;color:var(--paper);text-align:start;font-family:inherit;transition:opacity .3s ease}
+  .reel .play b{font-size:.95rem;font-weight:800;line-height:1.3}
+  .reel .play small{font-size:.72rem;color:rgba(247,233,213,.75);line-height:1.4}
+  .reel .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(247,233,213,.93);color:var(--ink);display:grid;place-content:center;box-shadow:0 10px 26px -12px rgba(0,0,0,.75);transition:transform .3s ease,background .3s ease}
+  .reel .badge svg{width:18px;height:18px;margin-inline-start:2px}
+  .reel .play:hover .badge{transform:translate(-50%,-50%) scale(1.08);background:var(--paper)}
+  .reel .tag{position:absolute;top:12px;inset-inline-start:12px;font-size:.66rem;font-weight:700;letter-spacing:.1em;color:var(--paper);background:rgba(20,12,6,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:100px;padding:5px 10px;pointer-events:none}
+  .reel.playing .play{opacity:0;pointer-events:none}
+  .reel.playing .veil{opacity:.5}
+  .rail-hint{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.78rem;color:var(--ink-3)}
+  .rail-hint svg{width:15px;height:15px;color:var(--copper);flex:none}
+  @media(max-width:700px){.reel{flex-basis:min(72vw,250px)}}
+
   /* ---------- branches ---------- */
   .branches{background:var(--paper-2)}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px)}
@@ -244,6 +266,7 @@
     <nav aria-label="أقسام الموقع">
       <a href="#menu">المنيو</a>
       <a href="#roast">التحميص</a>
+      <a href="#videos">فيديو</a>
       <a href="#branches">الفروع</a>
       <a href="#reviews">التقييمات</a>
     </nav>
@@ -385,6 +408,74 @@
     </div>
   </section>
 
+  <section class="reels" id="videos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">من داخل الفروع</p>
+          <h2>القهوة على الحقيقة</h2>
+          <p>فيديوهات من صفحاتهم — التحميص، والفريق، والمشروبات زي ما بتطلع فعلًا.</p>
+        </div>
+        <div class="rule"></div>
+        <a class="btn btn-ghost" href="https://www.facebook.com/shamy.coffee/videos" target="_blank" rel="noopener">كل الفيديوهات</a>
+      </div>
+      <div class="rail">
+        <article class="reel reveal">
+          <video playsinline preload="none" loop muted poster="video-beans.jpg" aria-label="من الحبة للكوب — بن الشامي">
+            <source src="video-beans.mp4" type="video/mp4">
+          </video>
+          <span class="veil" aria-hidden="true"></span>
+          <span class="tag">تحميص</span>
+          <button class="play" type="button" aria-label="شغّل فيديو: من الحبة للكوب">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <b>من الحبة للكوب</b>
+            <small>بن محمّص ومطحون قدامك</small>
+          </button>
+        </article>
+        <article class="reel reveal">
+          <video playsinline preload="none" loop muted poster="video-team.jpg" aria-label="فريق بن الشامي">
+            <source src="video-team.mp4" type="video/mp4">
+          </video>
+          <span class="veil" aria-hidden="true"></span>
+          <span class="tag">الفريق</span>
+          <button class="play" type="button" aria-label="شغّل فيديو: أجود أنواع البن">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <b>أجود أنواع البن</b>
+            <small>طعم غني يوقّظ الحواس</small>
+          </button>
+        </article>
+        <article class="reel reveal">
+          <video playsinline preload="none" loop muted poster="video-americano.jpg" aria-label="أمريكان كوفي">
+            <source src="video-americano.mp4" type="video/mp4">
+          </video>
+          <span class="veil" aria-hidden="true"></span>
+          <span class="tag">أمريكان</span>
+          <button class="play" type="button" aria-label="شغّل فيديو: أمريكان كوفي">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <b>أمريكان كوفي</b>
+            <small>بطعم متوازن ونكهات أوضح</small>
+          </button>
+        </article>
+        <article class="reel reveal">
+          <video playsinline preload="none" loop muted poster="video-chocolate.jpg" aria-label="أوريو هوت شوكليت">
+            <source src="video-chocolate.mp4" type="video/mp4">
+          </video>
+          <span class="veil" aria-hidden="true"></span>
+          <span class="tag">شوكولاتة</span>
+          <button class="play" type="button" aria-label="شغّل فيديو: أوريو هوت شوكليت">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <b>أوريو هوت شوكليت</b>
+            <small>الكوباية اللي بتظبط المزاج</small>
+          </button>
+        </article>
+      </div>
+      <p class="rail-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4h3l4 3.5V6.5L7 10H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        دوس على أي فيديو يشغّل الصوت — الفيديوهات من صفحة بن الشامي على فيسبوك.
+      </p>
+    </div>
+  </section>
+
   <section class="branches" id="branches">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -500,6 +591,7 @@
         <ul>
           <li><a href="#menu">المنيو</a></li>
           <li><a href="#roast">التحميص</a></li>
+          <li><a href="#videos">فيديو</a></li>
           <li><a href="#branches">الفروع</a></li>
           <li><a href="#reviews">التقييمات</a></li>
         </ul>
@@ -556,6 +648,30 @@
   } else {
     items.forEach(function(el){ el.classList.add('in'); });
   }
+
+  // reels: one at a time, sound on after the tap
+  var reels = Array.prototype.slice.call(document.querySelectorAll('.reel'));
+  reels.forEach(function(card){
+    var v = card.querySelector('video');
+    var playBtn = card.querySelector('.play');
+    if(!v) return;
+    var start = function(){
+      reels.forEach(function(other){
+        if(other === card) return;
+        var ov = other.querySelector('video');
+        if(ov && !ov.paused){ ov.pause(); ov.muted = true; }
+        other.classList.remove('playing');
+      });
+      v.muted = false;
+      var p = v.play();
+      if(p && p.catch){ p.catch(function(){ v.muted = true; v.play(); }); }
+    };
+    var toggle = function(){ if(card.classList.contains('playing')){ v.pause(); } else { start(); } };
+    if(playBtn) playBtn.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    v.addEventListener('play', function(){ card.classList.add('playing'); });
+    v.addEventListener('pause', function(){ card.classList.remove('playing'); });
+  });
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
